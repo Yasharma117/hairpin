@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hairpin · realism study 01 · the climb</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+  :root { --ink: #e9e4d6; --dim: rgba(233, 228, 214, .55); }
+  html, body { margin: 0; height: 100%; background: #050608; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .ui { position: fixed; color: var(--ink); font-family: 'Newsreader', Georgia, serif; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .tag { top: 22px; left: 24px; font-family: 'VT323', monospace; font-size: 17px; letter-spacing: .12em; color: var(--dim); }
+  .tag b { color: var(--ink); font-weight: normal; }
+  .gauge { right: 24px; bottom: 22px; text-align: right; }
+  .gauge .v { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .gauge .u { font-family: 'VT323', monospace; font-size: 15px; letter-spacing: .14em; color: var(--dim); }
+  .help { left: 24px; bottom: 22px; font-family: 'VT323', monospace; font-size: 15px; letter-spacing: .1em; color: var(--dim); line-height: 1.5; }
+  .cams { top: 18px; right: 20px; display: flex; gap: 6px; pointer-events: auto; }
+  .cams button { font: 15px 'VT323', monospace; letter-spacing: .12em; color: var(--dim); background: rgba(10, 12, 16, .45); border: 1px solid rgba(233, 228, 214, .18); border-radius: 3px; padding: 5px 10px; cursor: pointer; }
+  .cams button[aria-pressed="true"] { color: #0a0b0d; background: var(--ink); }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #050608; color: var(--ink); font-family: 'Newsreader', Georgia, serif; transition: opacity 1.2s; z-index: 5; }
+  #loading.gone { opacity: 0; pointer-events: none; }
+  #loading h1 { font-weight: 400; font-size: clamp(28px, 5vw, 54px); margin: 0 0 10px; letter-spacing: .01em; }
+  #loading p { margin: 0; font-family: 'VT323', monospace; letter-spacing: .14em; color: var(--dim); }
+  #status { position: fixed; left: 24px; top: 46px; font: 14px 'VT323', monospace; color: var(--dim); letter-spacing: .1em; z-index: 6; }
+  @media (max-width: 640px) { .help { display: none; } .gauge .v { font-size: 34px; } .tag { top: 60px; left: 20px; font-size: 14px; } #status { top: 82px; left: 20px; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A taxi climbing a hairpin road at night"></canvas>
+<div class="ui tag">HAIRPIN · <b>REALISM STUDY 01</b> · THE CLIMB</div>
+<div class="ui cams" role="group" aria-label="Camera">
+  <button data-cam="chase" aria-pressed="true">CHASE</button><button data-cam="film">FILM</button><button data-cam="bonnet">BONNET</button>
+</div>
+<div class="ui help">HOLD · go faster &nbsp; DRAG · look round<br>C · camera &nbsp; M · sound &nbsp; R · drizzle</div>
+<div class="ui gauge"><div class="v" id="kmh">0</div><div class="u">KM/H · SHILLONG <span id="km">44</span> KM</div></div>
+<div id="loading"><div style="text-align:center"><h1>The climb</h1><p>NH 6 · JORABAT TO SHILLONG · NIGHT</p></div></div>
+<div id="status"></div>
+<script type="importmap">
+{ "imports": { "three": "../shared/vendor/three.module.js", "three/addons/": "../shared/vendor/addons/" } }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
